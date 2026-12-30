@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Buku Kas</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#135c48">
+<title>Buku Kas</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e0f13">
 <style>
 :root{color-scheme:light;--bg:#eef2f0;--card:#fff;--ink:#14261f;--line:#cfdad4;--brand:#135c48;--on:#fff;--in:#137a4b;--out:#b23a48}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a16;--card:#17251f;--ink:#e5efea;--line:#2c4037;--brand:#6fcfae;--on:#0d241b;--in:#69d69c;--out:#ff8d98}}
@@ -10,8 +10,15 @@ main{max-width:600px;margin:auto;padding:16px;display:grid;gap:14px}h1{margin:0;
 input,select,button{font:inherit;font-size:16px;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:100%;min-width:0}
 .utama{background:var(--brand);color:var(--on);font-weight:600}.row{display:flex;gap:8px;justify-content:space-between;align-items:center}
 .tx{border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}.tx>div{min-width:0}.tx button{width:auto;font-size:13px;padding:3px 9px}.in{color:var(--in)}.out{color:var(--out)}
+:root,:root:root{color-scheme:dark;--bg:#0e0f13;--card:#17191f;--ink:#f1ece0;--line:#383428;--brand:#d4af55;--on:#17130a;--in:#8fd0a0;--out:#ee8b82}
+h1,#saldo,section>b{font-family:Georgia,serif;color:var(--brand)}form,section{border-radius:16px}
+#cepat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#cepat button{display:grid;justify-items:center;gap:4px;font-size:13px;padding:12px 4px}#cepat span{font-size:28px;display:inline-block}
+.ngopi{animation:goyang .7s}.belanja{animation:luncur .7s}.beras{animation:isi .7s}.bensin{animation:getar .7s}.koin{animation:jatuh .7s}.rumah{animation:loncat .7s}
+@keyframes goyang{25%{transform:rotate(-18deg)}60%{transform:rotate(14deg) translateY(-6px)}}@keyframes luncur{40%{transform:translateX(22px)}41%{transform:translateX(-22px)}}@keyframes isi{40%{transform:scale(.7,1.35)}70%{transform:scale(1.25,.85)}}@keyframes getar{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}@keyframes jatuh{0%{transform:translateY(-26px) rotateY(0)}100%{transform:rotateY(720deg)}}@keyframes loncat{40%{transform:translateY(-14px) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){#cepat span{animation:none}}
 </style></head><body><main>
 <header><h1>Buku Kas</h1><div id="saldo"></div><small id="info"></small></header>
+<section><b>Catat cepat</b><div id="cepat"></div></section>
 <form id="f">
 <select id="jenis"><option value="out">Pengeluaran</option><option value="in">Pemasukan</option><option value="pindah">Transfer / tabungan / bayar pokok utang (tidak dihitung)</option></select>
 <select id="buku"><option>Pribadi</option><option>Usaha Ekspor</option></select>
@@ -25,4 +32,4 @@ input,select,button{font:inherit;font-size:16px;padding:9px;border:1px solid var
 <section><div class="row"><b>Bulan</b><input type="month" id="bulan" style="width:auto"></div><div id="ringkas"></div><div id="list" style="display:grid;gap:8px"></div></section>
 <section><b>Tambah kategori atau subkategori</b><input id="nk" placeholder="Kategori (untuk jenis di atas)"><input id="ns" placeholder="Subkategori"><button id="tambah">Tambahkan</button></section>
 <section><b>Cadangan dan gabung data</b><button id="ekspor">Ekspor data</button><label>Gabungkan file ekspor <input type="file" id="impor" accept=".json"></label></section>
-</main><script src="app.js"></script><script src="fitur.js"></script></body></html>
+</main><script src="app.js"></script><script src="fitur.js"></script><script src="cepat.js"></script></body></html>
