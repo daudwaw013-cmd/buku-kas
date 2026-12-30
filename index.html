@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buku Kas</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#135c48">
+<style>
+:root{color-scheme:light;--bg:#eef2f0;--card:#fff;--ink:#14261f;--line:#cfdad4;--brand:#135c48;--on:#fff;--in:#137a4b;--out:#b23a48}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a16;--card:#17251f;--ink:#e5efea;--line:#2c4037;--brand:#6fcfae;--on:#0d241b;--in:#69d69c;--out:#ff8d98}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:600px;margin:auto;padding:16px;display:grid;gap:14px}h1{margin:0;font-size:18px;color:var(--brand)}
+#saldo{font-size:34px;font-weight:700}form,section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;min-width:0}
+input,select,button{font:inherit;font-size:16px;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:100%;min-width:0}
+.utama{background:var(--brand);color:var(--on);font-weight:600}.row{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.tx{border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}.tx>div{min-width:0}.tx button{width:auto;font-size:13px;padding:3px 9px}.in{color:var(--in)}.out{color:var(--out)}
+</style></head><body><main>
+<header><h1>Buku Kas</h1><div id="saldo"></div><small id="info"></small></header>
+<form id="f">
+<select id="jenis"><option value="out">Pengeluaran</option><option value="in">Pemasukan</option><option value="pindah">Transfer / tabungan / bayar pokok utang (tidak dihitung)</option></select>
+<select id="buku"><option>Pribadi</option><option>Usaha Ekspor</option></select>
+<select id="kat"></select><select id="sub"></select>
+<input id="jumlah" type="number" inputmode="numeric" min="1" placeholder="Jumlah (Rp)" required>
+<input id="tgl" type="date" required>
+<input id="toko" list="tempat" placeholder="Beli di / sumber"><datalist id="tempat"><option>Online shop</option><option>Minimarket</option><option>Pasar</option></datalist>
+<select id="sifat"><option>Kebutuhan</option><option>Keinginan</option><option>Kewajiban</option></select>
+<input id="ket" placeholder="Keterangan, mis. beras 5 kg">
+<button class="utama" id="simpan">Simpan</button></form>
+<section><div class="row"><b>Bulan</b><input type="month" id="bulan" style="width:auto"></div><div id="ringkas"></div><div id="list" style="display:grid;gap:8px"></div></section>
+<section><b>Tambah kategori atau subkategori</b><input id="nk" placeholder="Kategori (untuk jenis di atas)"><input id="ns" placeholder="Subkategori"><button id="tambah">Tambahkan</button></section>
+<section><b>Cadangan dan gabung data</b><button id="ekspor">Ekspor data</button><label>Gabungkan file ekspor <input type="file" id="impor" accept=".json"></label></section>
+</main><script src="app.js"></script><script src="fitur.js"></script></body></html>
